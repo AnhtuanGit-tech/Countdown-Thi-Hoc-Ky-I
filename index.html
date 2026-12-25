@@ -199,18 +199,18 @@
       50% { opacity: 0.8; transform: translate(-50%, -50%) scale(1.015); }
     }
 
-    /* Quyển sách */
+    /* Quyển sách — to hơn, nằm sau số */
     .book-icon {
       position: absolute;
-      top: 44%;
+      top: 42%;
       left: 50%;
       transform: translate(-50%, -50%);
-      width: 20vmin;
-      height: 20vmin;
+      width: 34vmin;
+      height: 34vmin;
       z-index: 2;
-      opacity: 0.62;
+      opacity: 0.65;
       pointer-events: none;
-      filter: drop-shadow(0 0 14px rgba(170, 200, 255, 0.55));
+      filter: drop-shadow(0 0 18px rgba(170, 200, 255, 0.6));
       animation: bookPulse 6s infinite ease-in-out;
       background: repeating-linear-gradient(
         90deg,
@@ -230,8 +230,8 @@
       background-color: rgba(205, 220, 255, 0.7);
     }
     @keyframes bookPulse {
-      0%, 100% { opacity: 0.5; transform: translate(-50%, -50%) scale(0.99); }
-      50% { opacity: 0.72; transform: translate(-50%, -50%) scale(1.015); }
+      0%, 100% { opacity: 0.55; transform: translate(-50%, -50%) scale(0.99); }
+      50% { opacity: 0.78; transform: translate(-50%, -50%) scale(1.015); }
     }
 
     /* Cột sáng / chấm bi */
@@ -400,36 +400,36 @@
       97% { transform: translate(-3px, 0); opacity: 0.5; }
     }
 
-    /* === TIA SÁNG BỐC LÊN TỪ MÉP TRÊN CON SỐ === */
+    /* Tia sáng bốc lên thấp, dày đặc từ mép trên con số */
     .clock-vapor {
       position: absolute;
-      left: 4%;
-      right: 4%;
-      bottom: 88%;   /* nằm sát mép trên của dãy số */
-      height: 18vh;
+      left: 2%;
+      right: 2%;
+      bottom: 92%;
+      height: 8vh;
       pointer-events: none;
       z-index: 7;
       overflow: visible;
-      -webkit-mask-image: linear-gradient(to top, black 0%, rgba(0,0,0,0.75) 35%, transparent 100%);
-      mask-image: linear-gradient(to top, black 0%, rgba(0,0,0,0.75) 35%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to top, black 0%, rgba(0,0,0,0.85) 45%, transparent 100%);
+      mask-image: linear-gradient(to top, black 0%, rgba(0,0,0,0.85) 45%, transparent 100%);
     }
 
     .vapor-ray {
       position: absolute;
       bottom: 0;
-      width: 1.5px;
+      width: 1px;
       border-radius: 2px;
       background: linear-gradient(
         to top,
-        rgba(255, 255, 255, 0.95) 0%,
-        rgba(200, 225, 255, 0.6) 35%,
-        rgba(160, 200, 255, 0.15) 75%,
+        rgba(255, 255, 255, 1) 0%,
+        rgba(205, 228, 255, 0.7) 40%,
+        rgba(160, 200, 255, 0.2) 80%,
         transparent 100%
       );
-      filter: blur(0.4px);
+      filter: blur(0.2px);
       transform-origin: bottom center;
       opacity: 0;
-      animation: vaporRise var(--dur, 2.4s) infinite ease-out;
+      animation: vaporRise var(--dur, 1.4s) infinite ease-out;
       animation-delay: var(--delay, 0s);
     }
 
@@ -439,33 +439,24 @@
       bottom: 0;
       left: 50%;
       transform: translateX(-50%);
-      width: 5px;
+      width: 4px;
       height: 100%;
-      background: linear-gradient(to top, rgba(170, 205, 255, 0.45), transparent);
-      filter: blur(3px);
+      background: linear-gradient(to top, rgba(180, 215, 255, 0.55), transparent);
+      filter: blur(2.5px);
     }
 
     @keyframes vaporRise {
-      0% {
-        transform: translateY(0) scaleY(0.25);
-        opacity: 0;
-      }
-      15% {
-        opacity: var(--maxop, 0.85);
-      }
-      60% {
-        opacity: calc(var(--maxop, 0.85) * 0.7);
-      }
-      100% {
-        transform: translateY(calc(-1 * var(--travel, 80px))) scaleY(1);
-        opacity: 0;
-      }
+      0% { transform: translateY(0) scaleY(0.2); opacity: 0; }
+      18% { opacity: var(--maxop, 0.9); }
+      65% { opacity: calc(var(--maxop, 0.9) * 0.7); }
+      100% { transform: translateY(calc(-1 * var(--travel, 24px))) scaleY(1); opacity: 0; }
     }
 
-    /* Phụ đề */
+    /* Phụ đề — dời lên trên cụm đồng hồ */
     .subtitle {
       position: absolute;
-      bottom: 7vh;
+      top: 22vh;
+      left: 0;
       width: 100%;
       text-align: center;
       font-family: 'Be Vietnam Pro', sans-serif;
@@ -518,6 +509,11 @@
   <div class="side-bar" style="right: 2.5%; top: 46%; height: 200px;"></div>
   <div class="side-bar" style="right: 8%; top: 70%; height: 100px; opacity: 0.5;"></div>
 
+  <!-- Phụ đề dời lên trên -->
+  <div class="subtitle">
+    Time until <span>"Thi học kỳ I"</span>
+  </div>
+
   <div class="horizon-wrapper">
     <div class="horizon-line"></div>
     <div class="star" style="left: -8px;"></div>
@@ -532,18 +528,12 @@
     <div class="star" style="right: -8px;"></div>
 
     <div class="clock-container">
-      <!-- Tia sáng bốc lên từ con số -->
       <div class="clock-vapor" id="clockVapor"></div>
       <div class="clock" id="clock" data-text="00:00:00:00">00:00:00:00</div>
     </div>
   </div>
 
-  <div class="subtitle">
-    Time until <span>"Thi học kỳ I"</span>
-  </div>
-
   <script>
-    /* Sao tĩnh */
     const starsLayer = document.getElementById('starsLayer');
     for (let i = 0; i < 140; i++) {
       const s = document.createElement('div');
@@ -559,7 +549,6 @@
       starsLayer.appendChild(s);
     }
 
-    /* Tia sáng + hạt bốc lên toàn màn */
     const risingContainer = document.getElementById('risingLights');
     for (let i = 0; i < 26; i++) {
       const ray = document.createElement('div');
@@ -582,21 +571,20 @@
       risingContainer.appendChild(ember);
     }
 
-    /* Tia sáng nhỏ bốc lên từ mặt trên con số */
+    /* Tia sáng nhỏ bốc thấp, mật độ dày đặc */
     const vaporContainer = document.getElementById('clockVapor');
-    for (let i = 0; i < 90; i++) {
+    for (let i = 0; i < 180; i++) {
       const ray = document.createElement('div');
       ray.className = 'vapor-ray';
       ray.style.left = (Math.random() * 100) + '%';
-      ray.style.height = (14 + Math.random() * 26) + 'px';
-      ray.style.setProperty('--dur', (1.6 + Math.random() * 1.8) + 's');
-      ray.style.setProperty('--delay', (Math.random() * 2.4) + 's');
-      ray.style.setProperty('--maxop', (0.35 + Math.random() * 0.55));
-      ray.style.setProperty('--travel', (22 + Math.random() * 38) + 'px');
+      ray.style.height = (8 + Math.random() * 16) + 'px';
+      ray.style.setProperty('--dur', (1.0 + Math.random() * 1.2) + 's');
+      ray.style.setProperty('--delay', (Math.random() * 1.8) + 's');
+      ray.style.setProperty('--maxop', (0.45 + Math.random() * 0.5));
+      ray.style.setProperty('--travel', (10 + Math.random() * 16) + 'px');
       vaporContainer.appendChild(ray);
     }
 
-    /* Cột sáng + chấm bi */
     const pillarsContainer = document.getElementById('pillars');
     [4.5, 7, 11, 14, 33, 36, 62, 78, 83, 89, 94, 96.5, 98.5].forEach((pos, idx) => {
       const el = document.createElement('div');
@@ -617,13 +605,6 @@
       pillarsContainer.appendChild(el);
     });
 
-    /* Kiểm tra font */
-    document.fonts.ready.then(() => {
-      const ok = document.fonts.check('700 40px DSEG7');
-      console.log('DSEG7 loaded:', ok);
-    });
-
-    /* Đồng hồ */
     const targetDate = new Date('2026-12-28T00:00:00+07:00').getTime();
     const clockEl = document.getElementById('clock');
     const pad = n => String(n).padStart(2, '0');
