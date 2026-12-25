@@ -32,16 +32,16 @@
 
   <style>
     :root {
-      --text: #eef1ff;
-      --cyan: rgba(120, 220, 255, 0.7);
-      --red: rgba(255, 80, 120, 0.7);
+      --text: #eceef5;
+      --cyan: rgba(215, 222, 235, 0.55);
+      --red: rgba(210, 195, 195, 0.45);
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; user-select: none; }
 
     body {
       background:
-        radial-gradient(ellipse at 50% 40%, #1a1b28 0%, #0d0d16 35%, #06060a 70%, #030305 100%);
+        radial-gradient(ellipse at 50% 42%, #1e1f26 0%, #13141a 38%, #0a0a0e 72%, #050507 100%);
       color: var(--text);
       font-family: 'JetBrains Mono', 'Be Vietnam Pro', monospace;
       height: 100vh;
@@ -67,8 +67,8 @@
       inset: 0;
       background: repeating-linear-gradient(
         0deg,
-        rgba(255,255,255,0.018) 0px,
-        rgba(255,255,255,0.018) 1px,
+        rgba(255,255,255,0.016) 0px,
+        rgba(255,255,255,0.016) 1px,
         transparent 1px,
         transparent 3px
       );
@@ -77,7 +77,7 @@
       mix-blend-mode: overlay;
     }
 
-    /* Tia sáng / hạt bốc lên toàn màn */
+    /* Tia sáng / hạt bốc lên nền */
     .rising-lights {
       position: absolute;
       inset: 0;
@@ -85,24 +85,33 @@
       pointer-events: none;
       z-index: 2;
     }
+
+    /* Thanh sáng dọc có loang màu RGB giống ảnh mẫu */
     .light-ray {
       position: absolute;
       bottom: -20vh;
-      width: 2px;
+      width: 3px;
       border-radius: 2px;
       background: linear-gradient(
         to top,
         transparent 0%,
-        rgba(180, 210, 255, 0.05) 15%,
-        rgba(210, 230, 255, 0.75) 50%,
-        rgba(255, 255, 255, 0.95) 85%,
+        rgba(190, 195, 205, 0.08) 15%,
+        rgba(220, 224, 232, 0.75) 50%,
+        rgba(245, 246, 250, 0.92) 85%,
         transparent 100%
       );
-      filter: blur(0.4px);
       opacity: 0;
       animation: riseUp var(--dur, 9s) infinite linear;
       animation-delay: var(--delay, 0s);
-      box-shadow: 0 0 8px rgba(180, 210, 255, 0.5);
+      /* Loang màu 2 bên: đỏ/cam bên trái, xanh/lam bên phải */
+      filter:
+        blur(0.4px)
+        drop-shadow(-2.5px 0 2.5px rgba(255, 65, 75, 0.55))
+        drop-shadow(2.5px 0 2.5px rgba(55, 165, 255, 0.55));
+      box-shadow:
+        -3px 0 6px rgba(255, 70, 80, 0.35),
+         3px 0 6px rgba(60, 170, 255, 0.38),
+         0 0 8px rgba(210, 215, 225, 0.35);
     }
     .light-ray::before {
       content: "";
@@ -110,14 +119,14 @@
       top: 0;
       left: 50%;
       transform: translateX(-50%);
-      width: 6px;
+      width: 7px;
       height: 100%;
-      background: linear-gradient(to top, transparent, rgba(160, 200, 255, 0.35), transparent);
+      background: linear-gradient(to top, transparent, rgba(190, 195, 210, 0.28), transparent);
       filter: blur(4px);
     }
     @keyframes riseUp {
       0% { transform: translateY(0) scaleY(0.6); opacity: 0; }
-      10% { opacity: 0.7; }
+      10% { opacity: 0.75; }
       70% { opacity: 0.55; }
       100% { transform: translateY(-125vh) scaleY(1.1); opacity: 0; }
     }
@@ -128,16 +137,16 @@
       width: var(--size, 3px);
       height: var(--size, 3px);
       border-radius: 50%;
-      background: #eaf2ff;
-      box-shadow: 0 0 6px rgba(220, 235, 255, 0.9), 0 0 14px rgba(150, 190, 255, 0.6);
+      background: #eceef2;
+      box-shadow: 0 0 6px rgba(230, 232, 240, 0.85), 0 0 12px rgba(180, 185, 200, 0.45);
       opacity: 0;
       animation: emberRise var(--dur, 7s) infinite ease-in;
       animation-delay: var(--delay, 0s);
     }
     @keyframes emberRise {
       0% { transform: translate(0, 0) scale(0.6); opacity: 0; }
-      15% { opacity: 0.85; }
-      80% { opacity: 0.5; }
+      15% { opacity: 0.8; }
+      80% { opacity: 0.45; }
       100% { transform: translate(var(--drift, 20px), -110vh) scale(1); opacity: 0; }
     }
 
@@ -145,37 +154,37 @@
     .stars-layer { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
     .star-dot {
       position: absolute;
-      background: #fff;
+      background: #f0f2f7;
       border-radius: 50%;
       opacity: 0;
       animation: twinkle var(--dur, 4s) infinite ease-in-out;
       animation-delay: var(--delay, 0s);
-      box-shadow: 0 0 4px rgba(200, 220, 255, 0.8);
+      box-shadow: 0 0 4px rgba(210, 215, 225, 0.7);
     }
     @keyframes twinkle {
       0%, 100% { opacity: 0; transform: scale(0.6); }
-      50% { opacity: var(--maxop, 0.7); transform: scale(1); }
+      50% { opacity: var(--maxop, 0.65); transform: scale(1); }
     }
 
     /* Vòng scanline */
     .big-ring {
       position: absolute;
-      top: 44%;
+      top: 45%;
       left: 50%;
       transform: translate(-50%, -50%);
-      width: 62vmin;
-      height: 62vmin;
+      width: 64vmin;
+      height: 64vmin;
       border-radius: 50%;
       background: repeating-linear-gradient(
         90deg,
-        rgba(200, 215, 255, 0.09) 0px,
-        rgba(200, 215, 255, 0.09) 1.5px,
+        rgba(200, 205, 220, 0.085) 0px,
+        rgba(200, 205, 220, 0.085) 1.5px,
         transparent 1.5px,
         transparent 4px
       );
-      -webkit-mask-image: radial-gradient(circle, black 35%, rgba(0,0,0,0.6) 55%, transparent 72%);
-      mask-image: radial-gradient(circle, black 35%, rgba(0,0,0,0.6) 55%, transparent 72%);
-      opacity: 0.7;
+      -webkit-mask-image: radial-gradient(circle, black 35%, rgba(0,0,0,0.55) 55%, transparent 72%);
+      mask-image: radial-gradient(circle, black 35%, rgba(0,0,0,0.55) 55%, transparent 72%);
+      opacity: 0.65;
       z-index: 1;
       animation: ringPulse 7s infinite ease-in-out;
     }
@@ -184,38 +193,38 @@
       position: absolute;
       inset: 8%;
       border-radius: 50%;
-      border: 1px solid rgba(210, 225, 255, 0.12);
-      box-shadow: 0 0 60px rgba(160, 190, 255, 0.12) inset, 0 0 30px rgba(160, 190, 255, 0.08);
+      border: 1px solid rgba(205, 210, 225, 0.1);
+      box-shadow: 0 0 60px rgba(180, 185, 200, 0.1) inset, 0 0 30px rgba(180, 185, 200, 0.06);
     }
     .big-ring::after {
       content: "";
       position: absolute;
       inset: 20%;
       border-radius: 50%;
-      border: 1px dashed rgba(210, 225, 255, 0.09);
+      border: 1px dashed rgba(205, 210, 225, 0.08);
     }
     @keyframes ringPulse {
-      0%, 100% { opacity: 0.55; transform: translate(-50%, -50%) scale(0.99); }
-      50% { opacity: 0.8; transform: translate(-50%, -50%) scale(1.015); }
+      0%, 100% { opacity: 0.5; transform: translate(-50%, -50%) scale(0.99); }
+      50% { opacity: 0.72; transform: translate(-50%, -50%) scale(1.015); }
     }
 
-    /* Quyển sách — to hơn, nằm sau số */
+    /* Quyển sách */
     .book-icon {
       position: absolute;
-      top: 42%;
+      top: 46%;
       left: 50%;
       transform: translate(-50%, -50%);
-      width: 34vmin;
-      height: 34vmin;
+      width: 42vmin;
+      height: 42vmin;
       z-index: 2;
-      opacity: 0.65;
+      opacity: 0.34;
       pointer-events: none;
-      filter: drop-shadow(0 0 18px rgba(170, 200, 255, 0.6));
-      animation: bookPulse 6s infinite ease-in-out;
+      filter: drop-shadow(0 0 22px rgba(190, 195, 210, 0.4)) blur(0.6px);
+      animation: bookPulse 7s infinite ease-in-out;
       background: repeating-linear-gradient(
         90deg,
-        rgba(255,255,255,0.04) 0px,
-        rgba(255,255,255,0.04) 1.5px,
+        rgba(230, 232, 240, 0.05) 0px,
+        rgba(230, 232, 240, 0.05) 1.5px,
         transparent 1.5px,
         transparent 4px
       );
@@ -227,33 +236,59 @@
       mask-repeat: no-repeat;
       -webkit-mask-position: center;
       mask-position: center;
-      background-color: rgba(205, 220, 255, 0.7);
+      background-color: rgba(205, 208, 220, 0.75);
     }
     @keyframes bookPulse {
-      0%, 100% { opacity: 0.55; transform: translate(-50%, -50%) scale(0.99); }
-      50% { opacity: 0.78; transform: translate(-50%, -50%) scale(1.015); }
+      0%, 100% { opacity: 0.28; transform: translate(-50%, -50%) scale(0.99); }
+      50% { opacity: 0.42; transform: translate(-50%, -50%) scale(1.015); }
     }
 
     /* Cột sáng / chấm bi */
     .pillars { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 3; }
+
+    /* Cột sáng dọc bị loang RGB 2 bên giống ảnh mẫu */
     .pillar {
       position: absolute;
       bottom: 0;
-      width: 2px;
-      background: linear-gradient(to top, transparent, rgba(200, 215, 255, 0.55), transparent);
-      filter: blur(0.6px);
+      width: 4px;
+      border-radius: 2px;
+      background: linear-gradient(
+        to top,
+        transparent 0%,
+        rgba(220, 222, 230, 0.35) 10%,
+        rgba(240, 240, 246, 0.85) 50%,
+        rgba(220, 222, 230, 0.35) 90%,
+        transparent 100%
+      );
+      filter:
+        blur(0.6px)
+        drop-shadow(-3px 0 3px rgba(255, 65, 75, 0.55))
+        drop-shadow(3px 0 3px rgba(55, 165, 255, 0.55));
       animation: pillarFlicker 5s infinite ease-in-out;
     }
+    /* Mép xanh bên phải */
+    .pillar::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      left: 50%;
+      width: 5px;
+      background: linear-gradient(to top, transparent, rgba(65, 175, 255, 0.55), transparent);
+      filter: blur(3.5px);
+      transform: translateX(1px);
+    }
+    /* Mép đỏ/cam bên trái */
     .pillar::after {
       content: "";
       position: absolute;
-      bottom: 0;
-      left: -2px;
-      width: 6px;
-      height: 85%;
-      background: linear-gradient(to top, transparent, rgba(160, 190, 255, 0.22), transparent);
-      filter: blur(5px);
+      inset: 0;
+      right: 50%;
+      width: 5px;
+      background: linear-gradient(to top, transparent, rgba(255, 70, 60, 0.55), transparent);
+      filter: blur(3.5px);
+      transform: translateX(-1px);
     }
+
     @keyframes pillarFlicker {
       0%, 100% { opacity: 0.35; }
       50% { opacity: 0.9; }
@@ -263,15 +298,15 @@
       position: absolute;
       bottom: 0;
       width: 2px;
-      background-image: radial-gradient(circle, rgba(220,230,255,0.55) 1px, transparent 1px);
+      background-image: radial-gradient(circle, rgba(210, 215, 230, 0.5) 1px, transparent 1px);
       background-size: 2px 8px;
-      opacity: 0.45;
+      opacity: 0.4;
       animation: dotShift 6s infinite linear;
     }
     @keyframes dotShift {
-      0% { background-position-y: 0; opacity: 0.35; }
-      50% { opacity: 0.6; }
-      100% { background-position-y: 16px; opacity: 0.35; }
+      0% { background-position-y: 0; opacity: 0.3; }
+      50% { opacity: 0.55; }
+      100% { background-position-y: 16px; opacity: 0.3; }
     }
 
     .faint-line {
@@ -279,7 +314,7 @@
       left: 0;
       width: 100%;
       height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(180, 200, 240, 0.14) 30%, rgba(180, 200, 240, 0.14) 70%, transparent);
+      background: linear-gradient(90deg, transparent, rgba(190, 195, 210, 0.13) 30%, rgba(190, 195, 210, 0.13) 70%, transparent);
       z-index: 2;
       pointer-events: none;
     }
@@ -289,19 +324,19 @@
       width: 5vmin;
       height: 5vmin;
       z-index: 2;
-      opacity: 0.25;
+      opacity: 0.22;
       pointer-events: none;
       filter: blur(0.5px);
     }
     .corner-star::before, .corner-star::after {
       content: "";
       position: absolute;
-      background: linear-gradient(90deg, transparent, #cfe0ff, transparent);
+      background: linear-gradient(90deg, transparent, #d5dae6, transparent);
       left: 50%; top: 50%;
       transform: translate(-50%, -50%);
     }
     .corner-star::before { width: 100%; height: 2px; }
-    .corner-star::after { width: 2px; height: 100%; background: linear-gradient(180deg, transparent, #cfe0ff, transparent); }
+    .corner-star::after { width: 2px; height: 100%; background: linear-gradient(180deg, transparent, #d5dae6, transparent); }
 
     /* Đường ngang chính */
     .horizon-wrapper {
@@ -320,12 +355,12 @@
       background: linear-gradient(
         90deg,
         transparent 0%,
-        rgba(220, 230, 255, 0.2) 10%,
-        rgba(240, 245, 255, 0.65) 50%,
-        rgba(220, 230, 255, 0.2) 90%,
+        rgba(215, 220, 235, 0.2) 10%,
+        rgba(235, 238, 246, 0.6) 50%,
+        rgba(215, 220, 235, 0.2) 90%,
         transparent 100%
       );
-      box-shadow: 0 0 10px rgba(200, 220, 255, 0.35);
+      box-shadow: 0 0 10px rgba(200, 205, 220, 0.3);
       z-index: 1;
     }
     .star {
@@ -333,25 +368,25 @@
       width: 18px;
       height: 18px;
       z-index: 2;
-      filter: drop-shadow(0 0 6px rgba(230, 240, 255, 0.95));
+      filter: drop-shadow(0 0 6px rgba(230, 235, 245, 0.9));
     }
     .star::before, .star::after {
       content: "";
       position: absolute;
-      background: #fff;
+      background: #f0f2f7;
       left: 50%; top: 50%;
       transform: translate(-50%, -50%);
     }
     .star::before { width: 100%; height: 2px; }
     .star::after { width: 2px; height: 100%; }
-    .star.small { width: 10px; height: 10px; opacity: 0.8; }
+    .star.small { width: 10px; height: 10px; opacity: 0.75; }
 
     /* Đồng hồ 7-segment */
     .clock-container {
       position: relative;
       z-index: 6;
-      padding: 10px 30px;
-      background: radial-gradient(ellipse at center, rgba(8, 8, 16, 0.9) 30%, transparent 72%);
+      padding: 10px 26px;
+      background: radial-gradient(ellipse at center, rgba(8, 8, 12, 0.88) 30%, transparent 72%);
       display: flex;
       align-items: center;
       gap: 0.5rem;
@@ -362,14 +397,14 @@
       font-size: clamp(2rem, 6.2vw, 5rem);
       font-weight: 700;
       letter-spacing: 0.06em;
-      color: #f4f7ff;
+      color: #f1f3f8;
       display: flex;
       align-items: baseline;
       position: relative;
       text-shadow:
-        0 0 8px rgba(255, 255, 255, 0.9),
-        0 0 20px rgba(170, 200, 255, 0.65),
-        0 0 48px rgba(130, 160, 255, 0.4);
+        0 0 8px rgba(255, 255, 255, 0.85),
+        0 0 20px rgba(200, 205, 220, 0.55),
+        0 0 46px rgba(170, 175, 190, 0.32);
       white-space: nowrap;
       line-height: 1;
     }
@@ -380,57 +415,61 @@
       pointer-events: none;
     }
     .clock::before {
-      color: var(--cyan);
+      color: rgba(255, 75, 90, 0.6);
       transform: translate(-2px, 0);
-      opacity: 0.55;
+      opacity: 0.45;
       mix-blend-mode: screen;
       animation: glitchShift 3.2s infinite steps(2, end);
     }
     .clock::after {
-      color: var(--red);
+      color: rgba(60, 175, 255, 0.6);
       transform: translate(2px, 0);
-      opacity: 0.4;
+      opacity: 0.45;
       mix-blend-mode: screen;
       animation: glitchShift 2.7s infinite reverse steps(2, end);
     }
     @keyframes glitchShift {
-      0%, 92%, 100% { transform: translate(-1.5px, 0); opacity: 0.45; }
-      93% { transform: translate(-6px, 1px); opacity: 0.75; }
-      95% { transform: translate(5px, -1px); opacity: 0.65; }
-      97% { transform: translate(-3px, 0); opacity: 0.5; }
+      0%, 92%, 100% { transform: translate(-1.2px, 0); opacity: 0.4; }
+      93% { transform: translate(-5px, 1px); opacity: 0.7; }
+      95% { transform: translate(4px, -1px); opacity: 0.65; }
+      97% { transform: translate(-2.5px, 0); opacity: 0.45; }
     }
 
-    /* Tia sáng bốc lên thấp, dày đặc từ mép trên con số */
+    /* === TIA SÁNG BỐC TỪ CON SỐ, CÓ LOANG RGB GIỐNG THANH DỌC === */
     .clock-vapor {
       position: absolute;
-      left: 2%;
-      right: 2%;
-      bottom: 92%;
-      height: 8vh;
+      left: 8%;
+      right: 8%;
+      bottom: 78%;
+      height: 20vh;
       pointer-events: none;
       z-index: 7;
       overflow: visible;
-      -webkit-mask-image: linear-gradient(to top, black 0%, rgba(0,0,0,0.85) 45%, transparent 100%);
-      mask-image: linear-gradient(to top, black 0%, rgba(0,0,0,0.85) 45%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to top, black 0%, rgba(0,0,0,0.8) 50%, transparent 100%);
+      mask-image: linear-gradient(to top, black 0%, rgba(0,0,0,0.8) 50%, transparent 100%);
     }
 
     .vapor-ray {
       position: absolute;
       bottom: 0;
-      width: 1px;
+      width: 1.4px;
       border-radius: 2px;
       background: linear-gradient(
         to top,
-        rgba(255, 255, 255, 1) 0%,
-        rgba(205, 228, 255, 0.7) 40%,
-        rgba(160, 200, 255, 0.2) 80%,
+        rgba(255, 255, 255, 0.95) 0%,
+        rgba(215, 220, 232, 0.65) 45%,
+        rgba(180, 185, 200, 0.15) 85%,
         transparent 100%
       );
-      filter: blur(0.2px);
       transform-origin: bottom center;
       opacity: 0;
-      animation: vaporRise var(--dur, 1.4s) infinite ease-out;
+      animation: vaporRise var(--dur, 2.2s) infinite ease-out;
       animation-delay: var(--delay, 0s);
+      /* Loang màu glitch nhẹ giống thanh dọc */
+      filter:
+        blur(0.3px)
+        drop-shadow(-1.5px 0 1.5px rgba(255, 65, 75, 0.5))
+        drop-shadow(1.5px 0 1.5px rgba(55, 165, 255, 0.5));
     }
 
     .vapor-ray::after {
@@ -441,21 +480,21 @@
       transform: translateX(-50%);
       width: 4px;
       height: 100%;
-      background: linear-gradient(to top, rgba(180, 215, 255, 0.55), transparent);
+      background: linear-gradient(to top, rgba(200, 205, 220, 0.4), transparent);
       filter: blur(2.5px);
     }
 
     @keyframes vaporRise {
-      0% { transform: translateY(0) scaleY(0.2); opacity: 0; }
-      18% { opacity: var(--maxop, 0.9); }
-      65% { opacity: calc(var(--maxop, 0.9) * 0.7); }
-      100% { transform: translateY(calc(-1 * var(--travel, 24px))) scaleY(1); opacity: 0; }
+      0% { transform: translateY(0) scaleY(0.25); opacity: 0; }
+      16% { opacity: var(--maxop, 0.85); }
+      65% { opacity: calc(var(--maxop, 0.85) * 0.65); }
+      100% { transform: translateY(calc(-1 * var(--travel, 60px))) scaleY(1); opacity: 0; }
     }
 
-    /* Phụ đề — dời lên trên cụm đồng hồ */
+    /* Phụ đề trên đầu */
     .subtitle {
       position: absolute;
-      top: 22vh;
+      top: 18vh;
       left: 0;
       width: 100%;
       text-align: center;
@@ -463,23 +502,28 @@
       font-weight: 600;
       letter-spacing: 0.2em;
       font-size: clamp(0.75rem, 1.4vw, 1.05rem);
-      color: rgba(210, 220, 245, 0.65);
+      color: rgba(205, 210, 225, 0.6);
       text-transform: uppercase;
       z-index: 8;
-      text-shadow: 0 0 10px rgba(160, 190, 255, 0.35);
+      text-shadow: 0 0 10px rgba(190, 195, 210, 0.3);
     }
     .subtitle span {
-      color: rgba(255, 255, 255, 0.95);
+      color: rgba(248, 249, 253, 0.95);
       font-weight: 700;
       letter-spacing: 0.16em;
-      text-shadow: 0 0 8px rgba(255, 255, 255, 0.7), 0 0 18px rgba(160, 190, 255, 0.5);
+      text-shadow: 0 0 8px rgba(255, 255, 255, 0.65), 0 0 16px rgba(190, 195, 210, 0.45);
     }
 
+    /* Thanh sáng bên hông cũng loang màu RGB */
     .side-bar {
       position: absolute;
-      width: 3px;
-      background: linear-gradient(to bottom, transparent, rgba(200, 215, 255, 0.55), transparent);
-      filter: blur(1px);
+      width: 4px;
+      border-radius: 2px;
+      background: linear-gradient(to bottom, transparent, rgba(235, 237, 245, 0.85), transparent);
+      filter:
+        blur(0.8px)
+        drop-shadow(-3px 0 3px rgba(255, 65, 75, 0.5))
+        drop-shadow(3px 0 3px rgba(55, 165, 255, 0.5));
       z-index: 4;
       animation: pillarFlicker 4.5s infinite ease-in-out;
     }
@@ -509,7 +553,6 @@
   <div class="side-bar" style="right: 2.5%; top: 46%; height: 200px;"></div>
   <div class="side-bar" style="right: 8%; top: 70%; height: 100px; opacity: 0.5;"></div>
 
-  <!-- Phụ đề dời lên trên -->
   <div class="subtitle">
     Time until <span>"Thi học kỳ I"</span>
   </div>
@@ -545,7 +588,7 @@
       s.style.top = Math.random() * 100 + '%';
       s.style.setProperty('--dur', (2.5 + Math.random() * 5) + 's');
       s.style.setProperty('--delay', (Math.random() * 6) + 's');
-      s.style.setProperty('--maxop', (0.25 + Math.random() * 0.65));
+      s.style.setProperty('--maxop', (0.25 + Math.random() * 0.6));
       starsLayer.appendChild(s);
     }
 
@@ -557,7 +600,7 @@
       ray.style.height = (12 + Math.random() * 26) + 'vh';
       ray.style.setProperty('--dur', (7 + Math.random() * 9) + 's');
       ray.style.setProperty('--delay', (Math.random() * 10) + 's');
-      ray.style.opacity = (0.4 + Math.random() * 0.5);
+      ray.style.opacity = (0.4 + Math.random() * 0.45);
       risingContainer.appendChild(ray);
     }
     for (let i = 0; i < 70; i++) {
@@ -571,17 +614,16 @@
       risingContainer.appendChild(ember);
     }
 
-    /* Tia sáng nhỏ bốc thấp, mật độ dày đặc */
     const vaporContainer = document.getElementById('clockVapor');
-    for (let i = 0; i < 180; i++) {
+    for (let i = 0; i < 190; i++) {
       const ray = document.createElement('div');
       ray.className = 'vapor-ray';
       ray.style.left = (Math.random() * 100) + '%';
-      ray.style.height = (8 + Math.random() * 16) + 'px';
-      ray.style.setProperty('--dur', (1.0 + Math.random() * 1.2) + 's');
-      ray.style.setProperty('--delay', (Math.random() * 1.8) + 's');
-      ray.style.setProperty('--maxop', (0.45 + Math.random() * 0.5));
-      ray.style.setProperty('--travel', (10 + Math.random() * 16) + 'px');
+      ray.style.height = (18 + Math.random() * 28) + 'px';
+      ray.style.setProperty('--dur', (1.6 + Math.random() * 1.8) + 's');
+      ray.style.setProperty('--delay', (Math.random() * 2.6) + 's');
+      ray.style.setProperty('--maxop', (0.4 + Math.random() * 0.5));
+      ray.style.setProperty('--travel', (42 + Math.random() * 45) + 'px');
       vaporContainer.appendChild(ray);
     }
 
@@ -592,7 +634,7 @@
       el.style.left = pos + '%';
       el.style.height = (15 + (idx * 13) % 60) + 'vh';
       el.style.animationDelay = (idx * 0.6) + 's';
-      el.style.opacity = 0.35 + ((idx * 7) % 5) * 0.12;
+      el.style.opacity = 0.45 + ((idx * 7) % 5) * 0.1;
       pillarsContainer.appendChild(el);
     });
 
@@ -609,20 +651,4 @@
     const clockEl = document.getElementById('clock');
     const pad = n => String(n).padStart(2, '0');
 
-    function updateClock() {
-      let diff = Math.max(0, targetDate - Date.now());
-      const d = Math.floor(diff / 86400000); diff -= d * 86400000;
-      const h = Math.floor(diff / 3600000);  diff -= h * 3600000;
-      const m = Math.floor(diff / 60000);    diff -= m * 60000;
-      const s = Math.floor(diff / 1000);
-
-      const formatted = `${pad(d)}:${pad(h)}:${pad(m)}:${pad(s)}`;
-      clockEl.textContent = formatted;
-      clockEl.setAttribute('data-text', formatted);
-    }
-
-    updateClock();
-    setInterval(updateClock, 250);
-  </script>
-</body>
-</html>
+    function updateClock
