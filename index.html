@@ -9,7 +9,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;700&family=JetBrains+Mono:wght@400;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
 
-  <!-- Font 7-segment DSEG7 (đường dẫn npm chuẩn) -->
   <style>
     @font-face {
       font-family: 'DSEG7';
@@ -54,7 +53,6 @@
       position: relative;
     }
 
-    /* Noise + scanline */
     body::before {
       content: "";
       position: fixed;
@@ -79,7 +77,7 @@
       mix-blend-mode: overlay;
     }
 
-    /* Tia sáng / hạt bốc lên */
+    /* Tia sáng / hạt bốc lên toàn màn */
     .rising-lights {
       position: absolute;
       inset: 0;
@@ -402,28 +400,66 @@
       97% { transform: translate(-3px, 0); opacity: 0.5; }
     }
 
-    .flicker-bars {
+    /* === TIA SÁNG BỐC LÊN TỪ MÉP TRÊN CON SỐ === */
+    .clock-vapor {
       position: absolute;
-      left: 2%;
-      right: 2%;
-      top: -14px;
-      height: 22px;
-      background: repeating-linear-gradient(
-        90deg,
-        rgba(255,255,255,0.5) 0px,
-        rgba(255,255,255,0.5) 2px,
-        transparent 2px,
-        transparent 5px
-      );
-      -webkit-mask-image: linear-gradient(to top, black, transparent);
-      mask-image: linear-gradient(to top, black, transparent);
-      opacity: 0.55;
+      left: 4%;
+      right: 4%;
+      bottom: 88%;   /* nằm sát mép trên của dãy số */
+      height: 18vh;
       pointer-events: none;
-      animation: barFlicker 2.4s infinite steps(3);
+      z-index: 7;
+      overflow: visible;
+      -webkit-mask-image: linear-gradient(to top, black 0%, rgba(0,0,0,0.75) 35%, transparent 100%);
+      mask-image: linear-gradient(to top, black 0%, rgba(0,0,0,0.75) 35%, transparent 100%);
     }
-    @keyframes barFlicker {
-      0%, 100% { opacity: 0.5; }
-      50% { opacity: 0.85; }
+
+    .vapor-ray {
+      position: absolute;
+      bottom: 0;
+      width: 1.5px;
+      border-radius: 2px;
+      background: linear-gradient(
+        to top,
+        rgba(255, 255, 255, 0.95) 0%,
+        rgba(200, 225, 255, 0.6) 35%,
+        rgba(160, 200, 255, 0.15) 75%,
+        transparent 100%
+      );
+      filter: blur(0.4px);
+      transform-origin: bottom center;
+      opacity: 0;
+      animation: vaporRise var(--dur, 2.4s) infinite ease-out;
+      animation-delay: var(--delay, 0s);
+    }
+
+    .vapor-ray::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 5px;
+      height: 100%;
+      background: linear-gradient(to top, rgba(170, 205, 255, 0.45), transparent);
+      filter: blur(3px);
+    }
+
+    @keyframes vaporRise {
+      0% {
+        transform: translateY(0) scaleY(0.25);
+        opacity: 0;
+      }
+      15% {
+        opacity: var(--maxop, 0.85);
+      }
+      60% {
+        opacity: calc(var(--maxop, 0.85) * 0.7);
+      }
+      100% {
+        transform: translateY(calc(-1 * var(--travel, 80px))) scaleY(1);
+        opacity: 0;
+      }
     }
 
     /* Phụ đề */
@@ -496,7 +532,8 @@
     <div class="star" style="right: -8px;"></div>
 
     <div class="clock-container">
-      <div class="flicker-bars"></div>
+      <!-- Tia sáng bốc lên từ con số -->
+      <div class="clock-vapor" id="clockVapor"></div>
       <div class="clock" id="clock" data-text="00:00:00:00">00:00:00:00</div>
     </div>
   </div>
@@ -522,9 +559,8 @@
       starsLayer.appendChild(s);
     }
 
-    /* Tia sáng + hạt bốc lên */
+    /* Tia sáng + hạt bốc lên toàn màn */
     const risingContainer = document.getElementById('risingLights');
-
     for (let i = 0; i < 26; i++) {
       const ray = document.createElement('div');
       ray.className = 'light-ray';
@@ -535,7 +571,6 @@
       ray.style.opacity = (0.4 + Math.random() * 0.5);
       risingContainer.appendChild(ray);
     }
-
     for (let i = 0; i < 70; i++) {
       const ember = document.createElement('div');
       ember.className = 'rising-ember';
@@ -545,6 +580,20 @@
       ember.style.setProperty('--delay', (Math.random() * 10) + 's');
       ember.style.setProperty('--drift', ((Math.random() - 0.5) * 80) + 'px');
       risingContainer.appendChild(ember);
+    }
+
+    /* Tia sáng nhỏ bốc lên từ mặt trên con số */
+    const vaporContainer = document.getElementById('clockVapor');
+    for (let i = 0; i < 90; i++) {
+      const ray = document.createElement('div');
+      ray.className = 'vapor-ray';
+      ray.style.left = (Math.random() * 100) + '%';
+      ray.style.height = (14 + Math.random() * 26) + 'px';
+      ray.style.setProperty('--dur', (1.6 + Math.random() * 1.8) + 's');
+      ray.style.setProperty('--delay', (Math.random() * 2.4) + 's');
+      ray.style.setProperty('--maxop', (0.35 + Math.random() * 0.55));
+      ray.style.setProperty('--travel', (22 + Math.random() * 38) + 'px');
+      vaporContainer.appendChild(ray);
     }
 
     /* Cột sáng + chấm bi */
@@ -568,11 +617,10 @@
       pillarsContainer.appendChild(el);
     });
 
-    /* Kiểm tra font DSEG7 có tải được không */
+    /* Kiểm tra font */
     document.fonts.ready.then(() => {
       const ok = document.fonts.check('700 40px DSEG7');
       console.log('DSEG7 loaded:', ok);
-      if (!ok) console.warn('DSEG7 chưa tải được — đang dùng font dự phòng Orbitron.');
     });
 
     /* Đồng hồ */
