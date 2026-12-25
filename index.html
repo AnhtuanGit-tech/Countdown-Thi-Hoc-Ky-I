@@ -4,24 +4,27 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Đếm ngược — Thi học kỳ I</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;700&family=JetBrains+Mono:wght@400;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
 
-  <!-- Font 7-segment DSEG7 Classic (chuẩn bảng LED hex) -->
+  <!-- Font 7-segment DSEG7 (đường dẫn npm chuẩn) -->
   <style>
     @font-face {
       font-family: 'DSEG7';
-      src: url('https://cdn.jsdelivr.net/gh/keshikan/DSEG@v0.46.0/fonts/DSEG7-Classic/DSEG7Classic-Bold.woff2') format('woff2'),
-           url('https://cdn.jsdelivr.net/gh/keshikan/DSEG@v0.46.0/fonts/DSEG7-Classic/DSEG7Classic-Bold.woff') format('woff');
+      src: url('https://cdn.jsdelivr.net/npm/dseg@0.46.0/fonts/DSEG7-Classic/DSEG7Classic-Bold.woff2') format('woff2'),
+           url('https://cdn.jsdelivr.net/npm/dseg@0.46.0/fonts/DSEG7-Classic/DSEG7Classic-Bold.woff') format('woff'),
+           url('https://unpkg.com/dseg@0.46.0/fonts/DSEG7-Classic/DSEG7Classic-Bold.woff2') format('woff2');
       font-weight: 700;
       font-style: normal;
       font-display: swap;
     }
     @font-face {
       font-family: 'DSEG7';
-      src: url('https://cdn.jsdelivr.net/gh/keshikan/DSEG@v0.46.0/fonts/DSEG7-Classic/DSEG7Classic-Regular.woff2') format('woff2'),
-           url('https://cdn.jsdelivr.net/gh/keshikan/DSEG@v0.46.0/fonts/DSEG7-Classic/DSEG7Classic-Regular.woff') format('woff');
+      src: url('https://cdn.jsdelivr.net/npm/dseg@0.46.0/fonts/DSEG7-Classic/DSEG7Classic-Regular.woff2') format('woff2'),
+           url('https://cdn.jsdelivr.net/npm/dseg@0.46.0/fonts/DSEG7-Classic/DSEG7Classic-Regular.woff') format('woff'),
+           url('https://unpkg.com/dseg@0.46.0/fonts/DSEG7-Classic/DSEG7Classic-Regular.woff2') format('woff2');
       font-weight: 400;
       font-style: normal;
       font-display: swap;
@@ -51,7 +54,7 @@
       position: relative;
     }
 
-    /* Nhiễu hạt + scanline toàn màn */
+    /* Noise + scanline */
     body::before {
       content: "";
       position: fixed;
@@ -76,13 +79,72 @@
       mix-blend-mode: overlay;
     }
 
-    /* Sao + bụi */
-    .stars-layer {
+    /* Tia sáng / hạt bốc lên */
+    .rising-lights {
       position: absolute;
       inset: 0;
-      z-index: 0;
+      overflow: hidden;
       pointer-events: none;
+      z-index: 2;
     }
+    .light-ray {
+      position: absolute;
+      bottom: -20vh;
+      width: 2px;
+      border-radius: 2px;
+      background: linear-gradient(
+        to top,
+        transparent 0%,
+        rgba(180, 210, 255, 0.05) 15%,
+        rgba(210, 230, 255, 0.75) 50%,
+        rgba(255, 255, 255, 0.95) 85%,
+        transparent 100%
+      );
+      filter: blur(0.4px);
+      opacity: 0;
+      animation: riseUp var(--dur, 9s) infinite linear;
+      animation-delay: var(--delay, 0s);
+      box-shadow: 0 0 8px rgba(180, 210, 255, 0.5);
+    }
+    .light-ray::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 6px;
+      height: 100%;
+      background: linear-gradient(to top, transparent, rgba(160, 200, 255, 0.35), transparent);
+      filter: blur(4px);
+    }
+    @keyframes riseUp {
+      0% { transform: translateY(0) scaleY(0.6); opacity: 0; }
+      10% { opacity: 0.7; }
+      70% { opacity: 0.55; }
+      100% { transform: translateY(-125vh) scaleY(1.1); opacity: 0; }
+    }
+
+    .rising-ember {
+      position: absolute;
+      bottom: -4vh;
+      width: var(--size, 3px);
+      height: var(--size, 3px);
+      border-radius: 50%;
+      background: #eaf2ff;
+      box-shadow: 0 0 6px rgba(220, 235, 255, 0.9), 0 0 14px rgba(150, 190, 255, 0.6);
+      opacity: 0;
+      animation: emberRise var(--dur, 7s) infinite ease-in;
+      animation-delay: var(--delay, 0s);
+    }
+    @keyframes emberRise {
+      0% { transform: translate(0, 0) scale(0.6); opacity: 0; }
+      15% { opacity: 0.85; }
+      80% { opacity: 0.5; }
+      100% { transform: translate(var(--drift, 20px), -110vh) scale(1); opacity: 0; }
+    }
+
+    /* Sao tĩnh */
+    .stars-layer { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
     .star-dot {
       position: absolute;
       background: #fff;
@@ -97,7 +159,7 @@
       50% { opacity: var(--maxop, 0.7); transform: scale(1); }
     }
 
-    /* Vòng scanline khổng lồ */
+    /* Vòng scanline */
     .big-ring {
       position: absolute;
       top: 44%;
@@ -106,14 +168,13 @@
       width: 62vmin;
       height: 62vmin;
       border-radius: 50%;
-      background:
-        repeating-linear-gradient(
-          90deg,
-          rgba(200, 215, 255, 0.09) 0px,
-          rgba(200, 215, 255, 0.09) 1.5px,
-          transparent 1.5px,
-          transparent 4px
-        );
+      background: repeating-linear-gradient(
+        90deg,
+        rgba(200, 215, 255, 0.09) 0px,
+        rgba(200, 215, 255, 0.09) 1.5px,
+        transparent 1.5px,
+        transparent 4px
+      );
       -webkit-mask-image: radial-gradient(circle, black 35%, rgba(0,0,0,0.6) 55%, transparent 72%);
       mask-image: radial-gradient(circle, black 35%, rgba(0,0,0,0.6) 55%, transparent 72%);
       opacity: 0.7;
@@ -126,9 +187,7 @@
       inset: 8%;
       border-radius: 50%;
       border: 1px solid rgba(210, 225, 255, 0.12);
-      box-shadow:
-        0 0 60px rgba(160, 190, 255, 0.12) inset,
-        0 0 30px rgba(160, 190, 255, 0.08);
+      box-shadow: 0 0 60px rgba(160, 190, 255, 0.12) inset, 0 0 30px rgba(160, 190, 255, 0.08);
     }
     .big-ring::after {
       content: "";
@@ -142,7 +201,7 @@
       50% { opacity: 0.8; transform: translate(-50%, -50%) scale(1.015); }
     }
 
-    /* Biểu tượng sách */
+    /* Quyển sách */
     .book-icon {
       position: absolute;
       top: 44%;
@@ -177,14 +236,8 @@
       50% { opacity: 0.72; transform: translate(-50%, -50%) scale(1.015); }
     }
 
-    /* Cột sáng / dải chấm */
-    .pillars {
-      position: absolute;
-      inset: 0;
-      overflow: hidden;
-      pointer-events: none;
-      z-index: 3;
-    }
+    /* Cột sáng / chấm bi */
+    .pillars { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 3; }
     .pillar {
       position: absolute;
       bottom: 0;
@@ -295,7 +348,7 @@
     .star::after { width: 2px; height: 100%; }
     .star.small { width: 10px; height: 10px; opacity: 0.8; }
 
-    /* Đồng hồ LED 7-segment */
+    /* Đồng hồ 7-segment */
     .clock-container {
       position: relative;
       z-index: 6;
@@ -307,7 +360,7 @@
     }
 
     .clock {
-      font-family: 'DSEG7', 'JetBrains Mono', monospace;
+      font-family: 'DSEG7', 'Orbitron', 'JetBrains Mono', monospace;
       font-size: clamp(2rem, 6.2vw, 5rem);
       font-weight: 700;
       letter-spacing: 0.06em;
@@ -392,9 +445,7 @@
       color: rgba(255, 255, 255, 0.95);
       font-weight: 700;
       letter-spacing: 0.16em;
-      text-shadow:
-        0 0 8px rgba(255, 255, 255, 0.7),
-        0 0 18px rgba(160, 190, 255, 0.5);
+      text-shadow: 0 0 8px rgba(255, 255, 255, 0.7), 0 0 18px rgba(160, 190, 255, 0.5);
     }
 
     .side-bar {
@@ -410,6 +461,8 @@
 <body>
 
   <div class="stars-layer" id="starsLayer"></div>
+  <div class="rising-lights" id="risingLights"></div>
+
   <div class="big-ring"></div>
   <div class="book-icon"></div>
 
@@ -453,6 +506,7 @@
   </div>
 
   <script>
+    /* Sao tĩnh */
     const starsLayer = document.getElementById('starsLayer');
     for (let i = 0; i < 140; i++) {
       const s = document.createElement('div');
@@ -468,6 +522,32 @@
       starsLayer.appendChild(s);
     }
 
+    /* Tia sáng + hạt bốc lên */
+    const risingContainer = document.getElementById('risingLights');
+
+    for (let i = 0; i < 26; i++) {
+      const ray = document.createElement('div');
+      ray.className = 'light-ray';
+      ray.style.left = (Math.random() * 100) + '%';
+      ray.style.height = (12 + Math.random() * 26) + 'vh';
+      ray.style.setProperty('--dur', (7 + Math.random() * 9) + 's');
+      ray.style.setProperty('--delay', (Math.random() * 10) + 's');
+      ray.style.opacity = (0.4 + Math.random() * 0.5);
+      risingContainer.appendChild(ray);
+    }
+
+    for (let i = 0; i < 70; i++) {
+      const ember = document.createElement('div');
+      ember.className = 'rising-ember';
+      ember.style.left = (Math.random() * 100) + '%';
+      ember.style.setProperty('--size', (1.5 + Math.random() * 3) + 'px');
+      ember.style.setProperty('--dur', (5 + Math.random() * 7) + 's');
+      ember.style.setProperty('--delay', (Math.random() * 10) + 's');
+      ember.style.setProperty('--drift', ((Math.random() - 0.5) * 80) + 'px');
+      risingContainer.appendChild(ember);
+    }
+
+    /* Cột sáng + chấm bi */
     const pillarsContainer = document.getElementById('pillars');
     [4.5, 7, 11, 14, 33, 36, 62, 78, 83, 89, 94, 96.5, 98.5].forEach((pos, idx) => {
       const el = document.createElement('div');
@@ -488,6 +568,14 @@
       pillarsContainer.appendChild(el);
     });
 
+    /* Kiểm tra font DSEG7 có tải được không */
+    document.fonts.ready.then(() => {
+      const ok = document.fonts.check('700 40px DSEG7');
+      console.log('DSEG7 loaded:', ok);
+      if (!ok) console.warn('DSEG7 chưa tải được — đang dùng font dự phòng Orbitron.');
+    });
+
+    /* Đồng hồ */
     const targetDate = new Date('2026-12-28T00:00:00+07:00').getTime();
     const clockEl = document.getElementById('clock');
     const pad = n => String(n).padStart(2, '0');
